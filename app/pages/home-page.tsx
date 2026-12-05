@@ -4,7 +4,7 @@ import { contributions, projects, pullUrl, type Contribution } from '../content/
 import { LESSONS_PER_ROUND, postPath, posts, rounds, seriesIndex, type Round } from '../content/posts.ts'
 import { absoluteUrl, site } from '../site.ts'
 import { Document } from '../ui/document.tsx'
-import { GitHubLogo, XLogo } from '../ui/icons.tsx'
+import { GitHubLogo, SyrianFlag, XLogo } from '../ui/icons.tsx'
 import { formatMonth } from '../ui/post-parts.tsx'
 
 const personJsonLd = {
@@ -84,6 +84,7 @@ export function HomePage() {
               fetchpriority="high"
             />
             <figcaption>on my way to fix what my agent broke</figcaption>
+            <SyrianFlag class="flag-sticker" />
           </figure>
         </section>
 

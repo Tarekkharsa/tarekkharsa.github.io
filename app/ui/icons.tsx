@@ -1,3 +1,5 @@
+import type { Handle } from 'remix/component'
+
 export function XLogo() {
   return () => (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -57,6 +59,24 @@ export function MoonIcon() {
       stroke-linecap="round"
     >
       <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+    </svg>
+  )
+}
+
+const STAR = 'M0-1 .2245-.309H.9511L.3633.118.5878.809 0 .382-.5878.809-.3633.118-.9511-.309H-.2245Z'
+
+/** The flag of Syria: green, white and black bands with three red stars. */
+export function SyrianFlag(handle: Handle<{ class?: string }>) {
+  return () => (
+    <svg class={handle.props.class} viewBox="0 0 900 600" role="img" aria-label="Flag of Syria">
+      <path fill="#007A3D" d="M0 0h900v200H0z" />
+      <path fill="#FFFFFF" d="M0 200h900v200H0z" />
+      <path fill="#000000" d="M0 400h900v200H0z" />
+      <g fill="#CE1126">
+        <path transform="translate(270 300) scale(62)" d={STAR} />
+        <path transform="translate(450 300) scale(62)" d={STAR} />
+        <path transform="translate(630 300) scale(62)" d={STAR} />
+      </g>
     </svg>
   )
 }
