@@ -23,6 +23,17 @@
     });
   }
 
+  // The celebration banner: close it for good (until the next one).
+  const banner = document.querySelector("[data-celebration]");
+  const close = banner && banner.querySelector(".celebration-close");
+  if (close) {
+    close.hidden = false;
+    close.addEventListener("click", () => {
+      root.dataset.celebrationClosed = "";
+      try { localStorage.setItem("celebration-closed", banner.dataset.celebration); } catch {}
+    });
+  }
+
   const bar = document.querySelector(".topbar");
   if (bar) {
     const onScroll = () => bar.classList.toggle("scrolled", scrollY > 8);

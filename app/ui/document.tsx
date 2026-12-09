@@ -2,7 +2,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { unsafeHTML } from 'remix/component'
 
 import { absoluteUrl, site } from '../site.ts'
-import { SiteFooter, SiteHeader, type NavSection } from './layout.tsx'
+import { CelebrationBanner, SiteFooter, SiteHeader, type NavSection } from './layout.tsx'
 
 export interface OpenGraph {
   title: string
@@ -29,8 +29,8 @@ export interface DocumentProps {
   children?: RemixNode
 }
 
-// Applied before first paint so a saved theme never flashes.
-const themeScript = `try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}`
+// Applied before first paint so a saved theme never flashes, and a closed banner stays closed.
+const themeScript = `try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("celebration-closed")===${JSON.stringify(site.celebration.id)})document.documentElement.dataset.celebrationClosed=""}catch{}`
 
 // Prerenders a page when a reader hovers its link, so the click feels instant. Browsers without
 // speculation rules ignore this. Only HTML pages qualify: the feed and sitemap stay out.
@@ -93,6 +93,7 @@ export function Document(handle: Handle<DocumentProps>) {
               <span />
             </div>
           ) : null}
+          <CelebrationBanner />
           <SiteHeader current={nav} />
           {children}
           <SiteFooter />

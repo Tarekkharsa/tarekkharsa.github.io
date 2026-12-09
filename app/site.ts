@@ -19,6 +19,17 @@ export const site = {
     endpoint: 'https://tarekkharsa.goatcounter.com/count',
     script: 'https://gc.zgo.at/count.js',
   },
+  /**
+   * A banner across the top of every page for a day worth celebrating. Set `show` to false to
+   * take it down; a reader who closes it doesn't see it again until `id` changes.
+   */
+  celebration: {
+    show: true,
+    id: 'liberation-day-2026',
+    title: 'Happy National Liberation Day, Syria',
+    date: '8 December',
+    arabic: 'عيد تحرير سعيد · سوريا حرة',
+  },
   /** 400×400 portrait, shown on the home page only. */
   photo: { path: '/assets/tarek.jpg', alt: 'Tarek Kharsa' },
 } as const
