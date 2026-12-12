@@ -64,6 +64,9 @@ export function Document(handle: Handle<DocumentProps>) {
               <meta name="theme-color" content="#14171B" media="(prefers-color-scheme: dark)" />
             </>
           )}
+          {/* .ico and PNG for browsers and search engines that skip SVG icons (Safari, Google). */}
+          <link rel="icon" href="/favicon.ico" sizes="48x48" />
+          <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
           {noindex ? null : <link rel="apple-touch-icon" href="/apple-touch-icon.png" />}
           {url ? <link rel="canonical" href={url} /> : null}

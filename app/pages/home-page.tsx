@@ -7,14 +7,20 @@ import { Document } from '../ui/document.tsx'
 import { GitHubLogo, SyrianFlag, XLogo } from '../ui/icons.tsx'
 import { formatMonth } from '../ui/post-parts.tsx'
 
+// WebSite gives search engines the site's name for results; Person says who it's about.
 const personJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  url: absoluteUrl('/'),
-  jobTitle: site.jobTitle,
-  image: absoluteUrl(site.photo.path),
-  sameAs: [site.social.github, site.social.twitter],
+  '@graph': [
+    { '@type': 'WebSite', name: site.name, url: absoluteUrl('/') },
+    {
+      '@type': 'Person',
+      name: site.name,
+      url: absoluteUrl('/'),
+      jobTitle: site.jobTitle,
+      image: absoluteUrl(site.photo.path),
+      sameAs: [site.social.github, site.social.twitter],
+    },
+  ],
 }
 
 export function HomePage() {
