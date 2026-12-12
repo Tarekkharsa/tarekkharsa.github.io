@@ -24,7 +24,7 @@ export const site = {
    * take it down; a reader who closes it doesn't see it again until `id` changes.
    */
   celebration: {
-    show: true,
+    show: false,
     id: 'liberation-day-2026',
     title: 'Happy National Liberation Day, Syria',
     date: '8 December',
